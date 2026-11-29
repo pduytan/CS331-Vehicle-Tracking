@@ -1,0 +1,70 @@
+[
+  {
+    "config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt1_af-diou",
+    "params": {
+      "det_thresh": 0.5,
+      "max_age": 25,
+      "min_hits": 2,
+      "iou_threshold": 0.4,
+      "delta_t": 1,
+      "asso_func": "diou",
+      "inertia": 0.1,
+      "use_byte": false
+    },
+    "params_hash": "8b6ac0cb",
+    "base_config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt1_af-diou",
+    "is_baseline_ref": false,
+    "in_grid": true
+  },
+  {
+    "config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt3_af-diou",
+    "params": {
+      "det_thresh": 0.5,
+      "max_age": 25,
+      "min_hits": 2,
+      "iou_threshold": 0.4,
+      "delta_t": 3,
+      "asso_func": "diou",
+      "inertia": 0.1,
+      "use_byte": false
+    },
+    "params_hash": "8e426916",
+    "base_config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt3_af-diou",
+    "is_baseline_ref": false,
+    "in_grid": true
+  },
+  {
+    "config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt5_af-diou",
+    "params": {
+      "det_thresh": 0.5,
+      "max_age": 25,
+      "min_hits": 2,
+      "iou_threshold": 0.4,
+      "delta_t": 5,
+      "asso_func": "diou",
+      "inertia": 0.1,
+      "use_byte": false
+    },
+    "params_hash": "65169965",
+    "base_config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt5_af-diou",
+    "is_baseline_ref": false,
+    "in_grid": true
+  },
+  {
+    "config_id": "dt0.05_mh3_ma30_iou0.30_in0.20_dlt3_af-iou",
+    "params": {
+      "det_thresh": 0.05,
+      "max_age": 30,
+      "min_hits": 3,
+      "iou_threshold": 0.3,
+      "delta_t": 3,
+      "asso_func": "iou",
+      "inertia": 0.2,
+      "use_byte": false
+    },
+    "params_hash": "f26c529f",
+    "base_config_id": "dt0.05_mh3_ma30_iou0.30_in0.20_dlt3_af-iou",
+    "is_baseline_ref": true,
+    "in_grid": false
+  }
+]

@@ -1,0 +1,51 @@
+# Cấu hình đọc dữ liệu và baseline DeepSORT; cần điền sequence trước khi chạy.
+# Đường dẫn tương đối sẽ được giải quyết từ project root, không từ notebook.
+# null trong dataset: chưa cung cấp; bộ đọc sẽ báo rõ trường còn thiếu.
+dataset:
+  name: UA-DETRAC
+  classes_file: configs/data/classes.yaml  # Class mapping chung của nhóm.
+  sequence:
+    # Ví dụ: outputs/ua_detrac/dataset_v1.1/tracking/MVI_20011
+    directory: null  # Chứa seqinfo.ini và img1/000001.jpg; metadata đọc từ INI.
+    detections_file: null
+
+# Mỗi sequence có một CSV; mỗi dòng ứng với một detection.
+# Header bàn giao: frame_id,class_id,confidence,x1,y1,x2,y2
+# Bộ đọc kiểm tra đủ tên cột duy nhất, chấp nhận thay đổi thứ tự cột.
+# File chỉ có header hợp lệ khi toàn sequence không có detection.
+detection_cache:
+  format: csv
+  columns: [frame_id, class_id, confidence, x1, y1, x2, y2]
+  frame_id_start: 1
+  bbox_format: xyxy
+  coordinate_origin: 0
+  coordinate_space: original_image_pixels
+
+tracking:
+  algorithm: DeepSORT
+  class_mode: class_agnostic  # Gộp các lớp xe đã được chọn ở đầu vào.
+  implementation: deep-sort-realtime
+  # null ở đây có chủ đích: dùng MobileNetV2 ImageNet đi kèm package.
+  # Đây chưa phải checkpoint ReID chuyên biệt cho xe hay trọng số YOLO.
+  reid_weights: null
+  output_policy: confirmed_matched_detection
+  parameters:
+    max_age: 30                 # Số lần mất quan sát tối đa của track đã xác nhận.
+    n_init: 3                   # Số quan sát để xác nhận track.
+    max_cosine_distance: 0.2    # Khoảng cách ngoại hình; không phải độ giống nhau.
+    max_iou_distance: 0.7       # Chi phí 1-IoU, không phải ngưỡng IoU trực tiếp.
+    nn_budget: 100              # Số đặc trưng lịch sử tối đa cho mỗi track.
+    nms_max_overlap: 1.0        # Tắt NMS bổ sung, giữ nguyên detection cache.
+    embedder: mobilenet
+    embedder_gpu: false         # Baseline kiểm tra ban đầu trên CPU.
+    half: false                # Số thực 32-bit.
+    bgr: true                  # Khớp ảnh OpenCV từ SequenceReader.
+
+output:
+  root_dir: outputs/deepsort  # --run-name tạo thư mục con mới, không ghi đè.
+
+visualization:
+  show_class: true
+  show_confidence: true  # Detection confidence, not a track probability.
+  show_ignore_regions: true
+  ignored_regions_file: null  # Colab fills canonical/ignored_regions.csv for this run.

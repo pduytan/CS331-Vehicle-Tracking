@@ -1,0 +1,52 @@
+# ==============================================================================
+# Heavy local archives, backups & weights (kept on Google Drive / local only)
+# ==============================================================================
+detector-experiments/
+backups/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bak
+*.bak_*
+*.tmp
+
+# Model checkpoints & exported engines
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+
+# Datasets, generated outputs & tracking video renders
+data/
+datasets/
+outputs/
+runs/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS, Office temp locks & IDE metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.vscode/
+.idea/
+.gemini/

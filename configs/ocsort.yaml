@@ -1,0 +1,46 @@
+# Bước 3: dùng được qua run_tracking.py sau khi điền đường dẫn dataset bên dưới.
+# Notebook Colab: notebooks/tracking/OCSORT_Detector_Validation.ipynb (14 cell).
+# Đường dẫn tương đối tính từ project root; metadata lấy từ seqinfo.ini.
+dataset:
+  name: UA-DETRAC
+  classes_file: configs/data/classes.yaml
+  sequence:
+    directory: null
+    detections_file: null
+
+detection_cache:
+  format: csv
+  columns: [frame_id, class_id, confidence, x1, y1, x2, y2]
+  frame_id_start: 1
+  bbox_format: xyxy
+  coordinate_origin: 0
+  coordinate_space: original_image_pixels
+
+tracking:
+  algorithm: OC-SORT
+  implementation: noahcao/OC_SORT
+  upstream_commit: 8462e7e729a93ccd3bd995c0a79a890336cb3a0b
+  backend_module: tracking._vendor.ocsort.ocsort
+  class_mode: class_agnostic
+  # Giữ policy xuất track nguyên bản; không áp policy xác nhận của DeepSORT.
+  output_policy: native_ocsort
+  parameters:
+    # Điểm khởi đầu theo confidence xuất CSV đã bàn giao, KHÔNG phải tối ưu.
+    # Backend dùng score > det_thresh: score bằng đúng 0.05 sẽ bị loại.
+    det_thresh: 0.05
+    max_age: 30
+    min_hits: 3
+    iou_threshold: 0.3  # Ngưỡng association, không phải IoU evaluation 0.7.
+    delta_t: 3
+    asso_func: iou
+    inertia: 0.2
+    use_byte: false  # Chưa bật nhánh dùng detection confidence thấp.
+
+output:
+  root_dir: outputs/ocsort
+
+visualization:
+  show_class: true
+  show_confidence: true  # Detection confidence, not a track probability.
+  show_ignore_regions: true
+  ignored_regions_file: null  # Colab fills canonical/ignored_regions.csv for this run.

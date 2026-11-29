@@ -1,0 +1,19 @@
+[
+  {
+    "config_id": "dt0.50_mh2_ma25_iou0.40_in0.10_dlt1_af-diou",
+    "params": {
+      "det_thresh": 0.5,
+      "max_age": 25,
+      "min_hits": 2,
+      "iou_threshold": 0.4,
+      "delta_t": 1,
+      "asso_func": "diou",
+      "inertia": 0.1,
+      "use_byte": false
+    },
+    "params_hash": "8b6ac0cb",
+    "base_config_id": "",
+    "is_baseline_ref": false,
+    "in_grid": true
+  }
+]

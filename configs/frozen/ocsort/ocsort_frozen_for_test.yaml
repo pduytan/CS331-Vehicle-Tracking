@@ -1,0 +1,43 @@
+dataset:
+  name: UA-DETRAC
+  classes_file: configs/data/classes.yaml
+  sequence:
+    directory: null
+    detections_file: null
+detection_cache:
+  format: csv
+  columns:
+  - frame_id
+  - class_id
+  - confidence
+  - x1
+  - y1
+  - x2
+  - y2
+  frame_id_start: 1
+  bbox_format: xyxy
+  coordinate_origin: 0
+  coordinate_space: original_image_pixels
+tracking:
+  algorithm: OC-SORT
+  implementation: noahcao/OC_SORT
+  upstream_commit: 8462e7e729a93ccd3bd995c0a79a890336cb3a0b
+  backend_module: tracking._vendor.ocsort.ocsort
+  class_mode: class_agnostic
+  output_policy: native_ocsort
+  parameters:
+    det_thresh: 0.5
+    max_age: 25
+    min_hits: 2
+    iou_threshold: 0.4
+    delta_t: 1
+    asso_func: diou
+    inertia: 0.1
+    use_byte: false
+output:
+  root_dir: outputs/ocsort
+visualization:
+  show_class: true
+  show_confidence: true
+  show_ignore_regions: true
+  ignored_regions_file: null

@@ -1,0 +1,603 @@
+{
+  "dataset": "UA-DETRAC",
+  "version": "1.1",
+  "scope": "full",
+  "split_method": "sequence-level",
+  "classes": {
+    "0": "car",
+    "1": "bus",
+    "2": "van",
+    "3": "others"
+  },
+  "preprocessing": {
+    "train_stride": 5,
+    "val_stride": 1,
+    "test_stride": 1,
+    "resize": false,
+    "expected_width": 960,
+    "expected_height": 540,
+    "fps": 25,
+    "unannotated_frame_policy": "exclude_from_detection_and_evaluation",
+    "preserve_occlusion": true,
+    "preserve_truncation": true,
+    "preserve_orientation": true,
+    "preserve_ignored_regions": true,
+    "clip_bbox_for_detection_export": true,
+    "fail_on_invalid_bbox": true,
+    "ignored_regions": {
+      "preserve": true,
+      "remove_detections_inside": false,
+      "evaluation_policy": "filter_predictions_at_50_percent_overlap",
+      "overlap_threshold": 0.5
+    }
+  },
+  "splits": {
+    "train": [
+      "MVI_20011",
+      "MVI_20032",
+      "MVI_20033",
+      "MVI_20034",
+      "MVI_20035",
+      "MVI_20062",
+      "MVI_20063",
+      "MVI_20064",
+      "MVI_20065",
+      "MVI_39761",
+      "MVI_39801",
+      "MVI_39821",
+      "MVI_39851",
+      "MVI_39861",
+      "MVI_39931",
+      "MVI_40131",
+      "MVI_40141",
+      "MVI_40152",
+      "MVI_40161",
+      "MVI_40162",
+      "MVI_40171",
+      "MVI_40172",
+      "MVI_40181",
+      "MVI_40191",
+      "MVI_40192",
+      "MVI_40201",
+      "MVI_40204",
+      "MVI_40211",
+      "MVI_40212",
+      "MVI_40213",
+      "MVI_40241",
+      "MVI_40243",
+      "MVI_40244",
+      "MVI_40751",
+      "MVI_40752",
+      "MVI_40962",
+      "MVI_40963",
+      "MVI_40981",
+      "MVI_40992",
+      "MVI_41063",
+      "MVI_41073",
+      "MVI_63525",
+      "MVI_63544",
+      "MVI_63552",
+      "MVI_63553",
+      "MVI_63561",
+      "MVI_63562",
+      "MVI_63563"
+    ],
+    "val": [
+      "MVI_20012",
+      "MVI_20051",
+      "MVI_20052",
+      "MVI_20061",
+      "MVI_39771",
+      "MVI_39781",
+      "MVI_39811",
+      "MVI_40732",
+      "MVI_40871",
+      "MVI_40991",
+      "MVI_63521",
+      "MVI_63554"
+    ],
+    "test": [
+      "MVI_39031",
+      "MVI_39051",
+      "MVI_39211",
+      "MVI_39271",
+      "MVI_39311",
+      "MVI_39361",
+      "MVI_39371",
+      "MVI_39401",
+      "MVI_39501",
+      "MVI_39511",
+      "MVI_40701",
+      "MVI_40711",
+      "MVI_40712",
+      "MVI_40714",
+      "MVI_40742",
+      "MVI_40743",
+      "MVI_40761",
+      "MVI_40762",
+      "MVI_40763",
+      "MVI_40771",
+      "MVI_40772",
+      "MVI_40773",
+      "MVI_40774",
+      "MVI_40775",
+      "MVI_40792",
+      "MVI_40793",
+      "MVI_40851",
+      "MVI_40852",
+      "MVI_40853",
+      "MVI_40854",
+      "MVI_40855",
+      "MVI_40863",
+      "MVI_40864",
+      "MVI_40891",
+      "MVI_40892",
+      "MVI_40901",
+      "MVI_40902",
+      "MVI_40903",
+      "MVI_40904",
+      "MVI_40905"
+    ]
+  },
+  "detection_format": "YOLO",
+  "tracking_format": "MOT-style (UA classes)",
+  "visibility": "-1 unknown; no inferred ratio",
+  "fps_source": "configured UA-DETRAC default",
+  "visual_inspection": "PASSED",
+  "ignored_regions_policy": "preserved_for_evaluation_filtering",
+  "unannotated_frame_policy": "exclude_from_detection_and_evaluation; keep_in_tracking_timeline",
+  "source_xml_sha256": {
+    "MVI_20011": "19b82f03f779023ec9b585dc47f334f6fe817fc9c56d816779a6c65685b1da08",
+    "MVI_20012": "6920b8422602d853ba9d336dfbc4084350812649a14ed14c0e947a721278ca58",
+    "MVI_20032": "05d93d84ed1b6297b65273bf2c85b7dfccbb5097ddd8c9ce8afe9841dbf69381",
+    "MVI_20033": "e980d51e4652d3a6430a14c0a7912a06cd46696b5226b081987fedb273155be4",
+    "MVI_20034": "22491f5391014b86e7873113202f7aadbf21f320b5660e77903f9bedcb0e9618",
+    "MVI_20035": "edfbec0d5a6d650c444b6dcfd465336d2f5817e747ffd3dde95c2a81fd830b4f",
+    "MVI_20051": "738b85ffc741b5b8cbc09322e1c3f270b79f7c6e156e077a099156162e305081",
+    "MVI_20052": "cc63f2c67492a9673a5817e5beab4f87cfa29055e5d3d6706a91f4894cb69136",
+    "MVI_20061": "eca0d6c66a9e8efa499e98c451916a46fdbeee4c467106c1e3f6bee2c4ca9084",
+    "MVI_20062": "163d29c1a473123af2bf45e7b11e562262a401357e25dbd6ddcc83ee3b81670a",
+    "MVI_20063": "e329c2855ff93de4522a138af5d5dc10c3b4f0d40747931ffcd56acc714635ff",
+    "MVI_20064": "9132b85a1373c080d150ccd1f31f49d207c9b0dcf03b8f1f6a3fda686005b3e0",
+    "MVI_20065": "a11255a05739ede3b2d1be0c5b3fd7d3ceafbd47092f62814edcb989d7db56a8",
+    "MVI_39031": "95104c003013c9d9ec5c3a9ee033275a4ea1c6054cfa84cbf7dfd761afe0f0e6",
+    "MVI_39051": "c379907766c26646c08eb9716e28df055a64d7ab881aa985019ae9c0f5ccc863",
+    "MVI_39211": "86e17975608eaa2d260d078ad84a30f601759f6c5572ebca2c1fc4a417c46b55",
+    "MVI_39271": "c3259c9f1cd23369e82fe53aee3dec735d5e0d72ecefa1f815bd09fc0ae674a7",
+    "MVI_39311": "a5c4052c3ae287ca580a8539e489cb595f98deac855927cf4e37827c5fdf2b65",
+    "MVI_39361": "4e07b6e5eabd98531a1ca9bf24c2d58e9354d74de73bd835403eeb83fcf99dd1",
+    "MVI_39371": "bd435287f69bb1eca0b9365df088122c41e1bcdb9add7099a667fc227417f49e",
+    "MVI_39401": "ff98077a0e0c1788a6b298fb99a68ab81c9da57dc9001c086309e19f553cac17",
+    "MVI_39501": "d2e519ea3e6990b7eef5ff7fbba50803c5914a0b23d6d113baa028c1a2f0e6e0",
+    "MVI_39511": "e82b1e8d02b1aa12a5fcf2937c68506d3148987200a6e2238baa3a71ebe40dd0",
+    "MVI_39761": "31f9d57feef3a3e19b6e92e987878c91ac2e470d911b801247d1ce9de8f26177",
+    "MVI_39771": "5fec88960a297b6d740415e182300d5eb4e017385e396a0e3ec000876058ec23",
+    "MVI_39781": "340bd5b6a546c589a0dc20d21bf78e791fd2ffc324018f3f1d70eb9d06bc9461",
+    "MVI_39801": "a3451082617c0411ef299e2fddf7384d5643ce50d1f997e538e3a60bced64776",
+    "MVI_39811": "4e8690b891c5924b92f509a914845c42b2399fb2784ec3d336a0d034a70d6db5",
+    "MVI_39821": "90de47567e5c2cc708af58a2d9842c63e72cc2a688dd61168e10ed743ea7a26f",
+    "MVI_39851": "b7d807b1b3e70f1b95c8a76bb33bb3714d17c4a590c8d44c5e40e5febc042b54",
+    "MVI_39861": "c6887495d4bf44899de5660fc741fa21ac493917c3a3589f542f6d93ffa9cbcb",
+    "MVI_39931": "4a66b37de57e3ce91eb14ffea371e1599d72d0fb2e9ddbf9b18998c5017da8fa",
+    "MVI_40131": "121dd1ed352a510d17c4bea741c7314d80f7c3653f9e91fd1dfdb6efdfab8b04",
+    "MVI_40141": "0c09dd6f39dba97bdf7bebf8d845ad3f106ee4017521e7dab9212b68d2be41f6",
+    "MVI_40152": "f00f2205d1a097c6a7270fbf8ca3ac948f6b0649534179a37ea468e3c62cc894",
+    "MVI_40161": "721b2d26c42fef3b3744cab005174c1477469e864c7e52c516da863ac325d005",
+    "MVI_40162": "226811d1d3ab9a964cb9c86cb190e9a7d9e876fd7f99e72a1bec925f35cba272",
+    "MVI_40171": "5b3325f74f1e125d13998bc2889466810f1a26c50647dd5f6b3d3544eb18265d",
+    "MVI_40172": "77d1876c230756ee87ee6754163f9bf03e7ca6f207ea352ea5c93e064f09d8f1",
+    "MVI_40181": "32e3585c4f65d9c6ff1fe3a040a0ee427315d28f472860e62ccccffec7d05c8a",
+    "MVI_40191": "7463f843b045e6558de33250d04eeac227b56d006ffa48db9245b102a37db06d",
+    "MVI_40192": "6dbaef6e0f5dca45f771b17440ee770a96e031fdfae9b6c693169c0d7a414ea1",
+    "MVI_40201": "8d835bea080bf076a1cdea244d6e5aa558ca5f99d639f11344ecb294f47461ae",
+    "MVI_40204": "48698d53d7f375d3f4cdfd6a0993048ebc4a579919e331f9cda49ee3b9b7a1d3",
+    "MVI_40211": "bbabcba25df86fe4fefe3699f3969a1a575e676b7e66decd67d1bcd32ba2c0f8",
+    "MVI_40212": "e7e6409ee55bd7240289066a5dfde7fdcdcdb1c20084fd69fca2c285d3d28ae9",
+    "MVI_40213": "cfcd0541f5e8932b2bbf8c5450cca483a9f988f49fd7689e0409d1ed40cfd44f",
+    "MVI_40241": "12f55afec09935722b5ae03e5fdad2006913aab39d7cd11cdb01911ddc41f0ec",
+    "MVI_40243": "2a14e132766e4f8eb72b2324dc993bba581c65ab5700dd0ab2e2e284fe3b6d6b",
+    "MVI_40244": "e14834ba97d6b0f0b15e74e461f164ea4f64d75e04433fa0b0419084065a905a",
+    "MVI_40701": "d2f317e05ff09ebc5a16232c4da78755f5d41c85955bcd57c416caa39e3a0d70",
+    "MVI_40711": "3fa1b81df0f5f9f997a58225830c64fcd39180d57b626e206c27b375ac6ec8e8",
+    "MVI_40712": "58fbb87ed33db0af1ba034f3eca54951c507b6cbc4ea8dc3724bd1f4a52fc960",
+    "MVI_40714": "5d1baaa2d8019d9092e32b568a97c1bb6982018001d862ae218f6621a0c27c4a",
+    "MVI_40732": "522941c869c7fce9c3c424fd3606b9149799ed7bff27b66023bff1b85ba8daaa",
+    "MVI_40742": "0364d4428215e98a59264a540d2b8f7218a3b0c488bc271d093fa53d439a0610",
+    "MVI_40743": "c8a8ee2411df9feaa1482bb3f9b39e9be52a0e7184a77e321a3b4a7c0a3e11c6",
+    "MVI_40751": "8d94f1fa334a463445dbb48bb4ecdb68ee737cd3c7d62f191f7d0a22b4e622fd",
+    "MVI_40752": "0691686a60a429333ca73747f47f8e6dcf1a630a3038f71f3c535ea4196090f1",
+    "MVI_40761": "4271288834157dd274872015a03eae52d8d5311842e249a289ef0644af0e3928",
+    "MVI_40762": "0dfc15f8536bc4d3000ba36cda833854364851a390bd19c237fbbf5d01a8a224",
+    "MVI_40763": "2953c4fa771beb29bb163daf6e7d57bd9e364f5eaf6d1819e63fd9cba0398dea",
+    "MVI_40771": "8640fec3a2d73a0a1986b93064a5741f6a02d5495fb8c52c44f493ad5a1822ea",
+    "MVI_40772": "5eb7f2f1b261b5dad226b2aae59e984a45fad86ec4088791c51ee21156945b9f",
+    "MVI_40773": "10454921ec353499ef85ff0b83f8e67b9a692809d0d5be8eaeec4db45dc5f175",
+    "MVI_40774": "dc676601b1abd60dced781ee4ec85f730ee73c9d12c9f0b11d2b36580cbf133f",
+    "MVI_40775": "db6bb521552b2d665f5f0f910cdcdff46df78ecb643343418caa6c40af1719e5",
+    "MVI_40792": "141479733d4b252b0d8cf522a6e028300a7cbe8324e6905bab0e87bf23332d77",
+    "MVI_40793": "4722cf82de9c036745a7b4ab3e727a8a068a4f1a1e3d9238a44158c97b2a5242",
+    "MVI_40851": "4f75d5479fb7186d3f12fda7535277720b5f9a872ac942159f7cc37836c76abf",
+    "MVI_40852": "6b00c762fb46d9638913c66fcfd2250be01e69f786c3d5b18a01ef866e131d69",
+    "MVI_40853": "5aa16a5fc49be193fa91622f4131e7052f4f78e0cc0cb8d58a3a7e2dea24bf11",
+    "MVI_40854": "0ed968559e70193deef314770409fcd298fad3863369711bcdaa39ef1f7db2ea",
+    "MVI_40855": "577351bec22e368dda12d00a424d2f1ef6393f8dbc6bd3708b2601bbb8a5e599",
+    "MVI_40863": "6de301580ebf482c7af4c922c6445edcd9a04469064f0d70ef0f87f44df3596b",
+    "MVI_40864": "74de32395e1e23975932173e18b5b1cb2936bdc5d2da0e51a5df66e8972bffbb",
+    "MVI_40871": "ba3037c9f3bdf3bdb4403c8f72f05b15a9267f5952a393460968d4de03df5231",
+    "MVI_40891": "a19547a2e65f977de244f8917db379bfb1f9b9218b94b1cd6359dbf00865a394",
+    "MVI_40892": "927b7b34f944e621e2b91f5ec7a777a5baece055ccc9007482de7dd99c5bb60e",
+    "MVI_40901": "3d102d914f35c0c6b7df978393456d22be1cce52d8507f313eb2add9e5861251",
+    "MVI_40902": "9bcf41176876996386769a2873e391449335a8f7250a5d950b093bd316b1b5b9",
+    "MVI_40903": "d3f724f9f1a79cad7d3f04f65546aa38dbd8c0d0839c215e018968eca4f28e7a",
+    "MVI_40904": "8f0491025240215f5045107b9cb664b0e9c9fdf09253182dffab4017412bc72b",
+    "MVI_40905": "7021fa5320b46034d5b928571b69ccdb3401c57b3337ae7f2eab162c2b26b27c",
+    "MVI_40962": "482eb6a65f05cf8fe9b27e3b43f77540a623c8d8d690e3723c7461cf10c3cafa",
+    "MVI_40963": "2e3e0427615574fc7aae26c8acc6b02742885e9836b20f23e42ae387027b4d86",
+    "MVI_40981": "7dab4eaaf133abd313436f9b5e31771123c36341bea2d97fe2f93d4c543d4a94",
+    "MVI_40991": "12f847a43997fa3183bc242ec319f5ac2dbf6973858156532bf8f3bbea3e78df",
+    "MVI_40992": "4d0da01cfbd49d41f535e50858fb5aefacb8af90951aa84f6e127ad5975de9aa",
+    "MVI_41063": "6a4386eb661fb93a98d41d74c97529a1213ec8a577e9132e406a8cdc68f05d8f",
+    "MVI_41073": "ea0054568247ab3868da5f16b8d4722b7033be1e3824b657b24b3d2b28e4300b",
+    "MVI_63521": "12a1973987939432979b7aa8adaf0b154463d7b4d770c19b12fa0c513872c98a",
+    "MVI_63525": "416ea1adcf958e70db095c02ea39c4e512d656759ee1bd40ac285647391395c3",
+    "MVI_63544": "89aafc84ba92fd9c3294b6bb2f374f02a4591c0ca7f53a22b8db7095fcf711b8",
+    "MVI_63552": "0d26196079f018df0eab93bfc739717c0f65fd3a5e8b740f227b058a4c84790f",
+    "MVI_63553": "cb8d5509db63fcd8ad6112e6def647dd49595a0f4e6486019e5a13732036691f",
+    "MVI_63554": "39ec6c5f1e30c875e0de499ee734e1591c1e831d0a9c42b5c8dbcc89deecc48a",
+    "MVI_63561": "467b7f651532fd4155942a21d099f4a09f10622c322797d0ecd5fd9856ac2f30",
+    "MVI_63562": "e1b74c0265d89b5bb69ab2ff4e1de2663d584fd171d75d5c6ebf865dcfc1cb69",
+    "MVI_63563": "ae885235893467db827f67038c5c8f7a3b88ca0772a55c1b05c478621811983f"
+  },
+  "config_sha256": {
+    "classes.yaml": "c165b289cbbb9d12cb4b9f04e1efd6113b396e5e6bbca9206b89bf832b71a5fd",
+    "official_sequences.yaml": "bd96ec9d8e0de2ce46d7edb1abb8595a09d42ad1878db9427e79e8093c32d86e",
+    "preprocessing.yaml": "0f617e51bff8c43b73d210bbb82fa33a4dc5102ef85d89649cc1b3cfdc69350f",
+    "split.yaml": "4726e4fa2209ae18f80b2ca5d329f597bfa81058fb0c8cd0e01d4dc95f3c8dc8"
+  },
+  "split_sha256": {
+    "test_sequences.txt": "33b1a39cd398577a3c0215f6707f8aad96024ec2d7f25a4d4ed3d7e22827d3a0",
+    "train_sequences.txt": "58202417d925d7db308fa6c1e92f5c7d73de335126142e02eb69b9ec0930fbbe",
+    "val_sequences.txt": "4f46dc050c46a2323849fbd6a2b456b6edd8e818f0599c547599250c1479c2c5"
+  },
+  "visual_review_sample": {
+    "seed": 42,
+    "frames": [
+      [
+        "train",
+        "./images/MVI_40981/img01316.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_39801/img00696.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_20034/img00156.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_63552/img00281.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40171/img01001.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40162/img00261.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40152/img01726.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_39851/img01371.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_63544/img00826.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_39761/img01631.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_41063/img00246.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_63552/img00211.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40751/img00476.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_39761/img00031.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40962/img01001.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40211/img00721.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_20034/img00711.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_20034/img00551.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_39761/img00651.jpg"
+      ],
+      [
+        "train",
+        "./images/MVI_40152/img01351.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_39771/img00476.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40732/img02013.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40871/img01477.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_20012/img00435.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40871/img00809.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_20061/img00722.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40991/img01778.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40991/img00605.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40991/img01448.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40871/img00542.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40732/img00607.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_39771/img00276.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40732/img01093.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_40871/img01268.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_39781/img00656.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_63521/img01488.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_63554/img00414.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_20012/img00107.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_63521/img00659.jpg"
+      ],
+      [
+        "val",
+        "./images/MVI_63521/img01429.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_39371/img01276.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40864/img00817.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40771/img00194.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40761/img00392.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40714/img00768.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_39371/img01002.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40711/img00098.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40901/img00250.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40761/img00153.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_39311/img01046.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_39311/img00426.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40762/img00962.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_39311/img00686.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40761/img01620.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40905/img01085.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40761/img00635.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40853/img00174.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40712/img02293.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_40903/img00769.jpg"
+      ],
+      [
+        "test",
+        "./images/MVI_39211/img00327.jpg"
+      ]
+    ],
+    "unannotated_frames": [
+      {
+        "sequence": "MVI_39851",
+        "frame_id": 195
+      },
+      {
+        "sequence": "MVI_40211",
+        "frame_id": 227
+      },
+      {
+        "sequence": "MVI_39931",
+        "frame_id": 791
+      },
+      {
+        "sequence": "MVI_39811",
+        "frame_id": 800
+      },
+      {
+        "sequence": "MVI_39761",
+        "frame_id": 931
+      },
+      {
+        "sequence": "MVI_39811",
+        "frame_id": 858
+      },
+      {
+        "sequence": "MVI_39811",
+        "frame_id": 880
+      },
+      {
+        "sequence": "MVI_39931",
+        "frame_id": 824
+      },
+      {
+        "sequence": "MVI_63544",
+        "frame_id": 1030
+      },
+      {
+        "sequence": "MVI_39931",
+        "frame_id": 774
+      },
+      {
+        "sequence": "MVI_39761",
+        "frame_id": 1306
+      },
+      {
+        "sequence": "MVI_39761",
+        "frame_id": 593
+      },
+      {
+        "sequence": "MVI_39761",
+        "frame_id": 1330
+      },
+      {
+        "sequence": "MVI_63544",
+        "frame_id": 953
+      },
+      {
+        "sequence": "MVI_39761",
+        "frame_id": 912
+      },
+      {
+        "sequence": "MVI_39931",
+        "frame_id": 709
+      },
+      {
+        "sequence": "MVI_39811",
+        "frame_id": 495
+      },
+      {
+        "sequence": "MVI_39851",
+        "frame_id": 197
+      },
+      {
+        "sequence": "MVI_40992",
+        "frame_id": 487
+      },
+      {
+        "sequence": "MVI_40991",
+        "frame_id": 327
+      }
+    ]
+  },
+  "artifacts": {
+    "ua_detrac_detection_v1.1.tar": {
+      "sha256": "5123122fe5a5c75308832a1ebd1f5fac92f62bb9ca338e7fc22315f01fc37988",
+      "bytes": 6483701760
+    },
+    "ua_detrac_tracking_gt_v1.1.tar": {
+      "sha256": "c5628ac2aba3459fafe304f57f470cf373f48690912dfec537b124b7ce31b21e",
+      "bytes": 10146590720
+    },
+    "ua_detrac_metadata_v1.1.tar": {
+      "sha256": "b8fd504f3c5662fafd04754fe1fc859ee13b167f8ba45bca62ff68c7e62762df",
+      "bytes": 613253120
+    }
+  }
+}

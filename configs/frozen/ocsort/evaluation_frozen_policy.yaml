@@ -1,0 +1,21 @@
+# Chuẩn bị một sequence cho evaluation; CHƯA chạy TrackEval.
+# Đường dẫn tương đối tính từ project root. Điền các trường null khi có dữ liệu.
+inputs:
+  sequence_dir: null  # tracking/MVI_xxxxx, có seqinfo.ini, img1/ và gt/gt.txt.
+  predictions_file: null  # File 10 cột từ Bước 4, không có header.
+  annotated_frames_file: null  # metadata/annotated_frames.csv
+  unannotated_frames_file: null  # metadata/unannotated_frames.csv
+  ignored_regions_file: null  # canonical/ignored_regions.csv; có thể chỉ có header.
+  classes_file: configs/data/classes.yaml
+  preprocessing_file: configs/data/preprocessing.yaml
+
+policy:
+  class_mode: class_agnostic
+  evaluation_class_id: 1
+  coordinate_origin: 0  # Không tự dịch GT hoặc prediction.
+  frame_policy: explicit_evaluated_frame_list
+  ignore_policy: filter_predictions_only
+  # Ngưỡng overlap đọc từ preprocessing_file, không khai báo trùng tại đây.
+
+output:
+  root_dir: outputs/evaluation

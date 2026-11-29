@@ -1,0 +1,355 @@
+{
+  "d3_breakdown": {
+    "night": {
+      "van_gt": [
+        {
+          "bus": 0.383,
+          "van": 0.324,
+          "car": 0.165,
+          "missed": 0.129
+        },
+        528
+      ],
+      "others_gt": [
+        {
+          "others": 0.449,
+          "missed": 0.326,
+          "car": 0.134,
+          "van": 0.077,
+          "bus": 0.014
+        },
+        573
+      ],
+      "van_pred": [
+        {
+          "no_match": 0.683,
+          "van": 0.233,
+          "others": 0.048,
+          "car": 0.035
+        },
+        1242
+      ]
+    },
+    "rainy": {
+      "van_gt": [
+        {
+          "van": 0.71,
+          "car": 0.157,
+          "missed": 0.132,
+          "bus": 0.0
+        },
+        7690
+      ],
+      "others_gt": [
+        {
+          "others": 0.369,
+          "car": 0.222,
+          "bus": 0.179,
+          "van": 0.135,
+          "missed": 0.095
+        },
+        252
+      ],
+      "van_pred": [
+        {
+          "van": 0.749,
+          "car": 0.173,
+          "no_match": 0.07,
+          "others": 0.008
+        },
+        8150
+      ]
+    },
+    "sunny": {
+      "van_gt": [
+        {
+          "van": 0.835,
+          "missed": 0.1,
+          "car": 0.062,
+          "bus": 0.003
+        },
+        2798
+      ],
+      "others_gt": [
+        {},
+        0
+      ],
+      "van_pred": [
+        {
+          "van": 0.831,
+          "no_match": 0.114,
+          "car": 0.056
+        },
+        2844
+      ]
+    }
+  },
+  "raw_overall": {
+    "mAP@0.7": 0.7531,
+    "mPrecision@0.7": 0.739,
+    "mRecall@0.7": 0.7844,
+    "mF1@0.7": 0.7431,
+    "eval_conf_thresh": 0.25,
+    "per_class": {
+      "car": {
+        "AP@0.7": 0.8534,
+        "Precision": 0.7469,
+        "Recall": 0.8866,
+        "F1": 0.8108
+      },
+      "bus": {
+        "AP@0.7": 0.8851,
+        "Precision": 0.7539,
+        "Recall": 0.9043,
+        "F1": 0.8223
+      },
+      "van": {
+        "AP@0.7": 0.757,
+        "Precision": 0.6415,
+        "Recall": 0.8703,
+        "F1": 0.7386
+      },
+      "others": {
+        "AP@0.7": 0.5167,
+        "Precision": 0.8137,
+        "Recall": 0.4764,
+        "F1": 0.6009
+      }
+    }
+  },
+  "raw_by_weather": {
+    "night": {
+      "mAP@0.7": 0.6684,
+      "mPrecision@0.7": 0.6277,
+      "mRecall@0.7": 0.6899,
+      "mF1@0.7": 0.6267,
+      "eval_conf_thresh": 0.25,
+      "per_class": {
+        "car": {
+          "AP@0.7": 0.8261,
+          "Precision": 0.8197,
+          "Recall": 0.8279,
+          "F1": 0.8238
+        },
+        "bus": {
+          "AP@0.7": 0.8618,
+          "Precision": 0.6286,
+          "Recall": 0.8852,
+          "F1": 0.7351
+        },
+        "van": {
+          "AP@0.7": 0.4366,
+          "Precision": 0.2314,
+          "Recall": 0.5492,
+          "F1": 0.3257
+        },
+        "others": {
+          "AP@0.7": 0.5493,
+          "Precision": 0.8309,
+          "Recall": 0.4974,
+          "F1": 0.6223
+        }
+      }
+    },
+    "rainy": {
+      "mAP@0.7": 0.7326,
+      "mPrecision@0.7": 0.8188,
+      "mRecall@0.7": 0.7746,
+      "mF1@0.7": 0.7624,
+      "eval_conf_thresh": 0.25,
+      "per_class": {
+        "car": {
+          "AP@0.7": 0.7998,
+          "Precision": 0.7522,
+          "Recall": 0.8832,
+          "F1": 0.8124
+        },
+        "bus": {
+          "AP@0.7": 0.8623,
+          "Precision": 0.8587,
+          "Recall": 0.8898,
+          "F1": 0.874
+        },
+        "van": {
+          "AP@0.7": 0.8035,
+          "Precision": 0.6644,
+          "Recall": 0.8967,
+          "F1": 0.7633
+        },
+        "others": {
+          "AP@0.7": 0.4647,
+          "Precision": 1.0,
+          "Recall": 0.4286,
+          "F1": 0.6
+        }
+      }
+    },
+    "sunny": {
+      "mAP@0.7": 0.8596,
+      "mPrecision@0.7": 0.7449,
+      "mRecall@0.7": 0.9121,
+      "mF1@0.7": 0.8191,
+      "eval_conf_thresh": 0.25,
+      "per_class": {
+        "car": {
+          "AP@0.7": 0.8808,
+          "Precision": 0.6952,
+          "Recall": 0.9398,
+          "F1": 0.7992
+        },
+        "bus": {
+          "AP@0.7": 0.9022,
+          "Precision": 0.8149,
+          "Recall": 0.9383,
+          "F1": 0.8723
+        },
+        "van": {
+          "AP@0.7": 0.7958,
+          "Precision": 0.7247,
+          "Recall": 0.8581,
+          "F1": 0.7858
+        },
+        "others": {
+          "AP@0.7": null,
+          "Precision": null,
+          "Recall": null,
+          "F1": null
+        }
+      }
+    }
+  },
+  "last_overall": {
+    "mAP@0.7": 0.6621,
+    "mPrecision@0.7": 0.7981,
+    "mRecall@0.7": 0.6813,
+    "mF1@0.7": 0.727,
+    "eval_conf_thresh": 0.25,
+    "per_class": {
+      "car": {
+        "AP@0.7": 0.8028,
+        "Precision": 0.9003,
+        "Recall": 0.842,
+        "F1": 0.8702
+      },
+      "bus": {
+        "AP@0.7": 0.881,
+        "Precision": 0.8785,
+        "Recall": 0.8794,
+        "F1": 0.8789
+      },
+      "van": {
+        "AP@0.7": 0.6845,
+        "Precision": 0.8276,
+        "Recall": 0.6983,
+        "F1": 0.7575
+      },
+      "others": {
+        "AP@0.7": 0.2802,
+        "Precision": 0.586,
+        "Recall": 0.3055,
+        "F1": 0.4016
+      }
+    }
+  },
+  "last_by_weather": {
+    "night": {
+      "mAP@0.7": 0.5672,
+      "mPrecision@0.7": 0.7316,
+      "mRecall@0.7": 0.5911,
+      "mF1@0.7": 0.6403,
+      "eval_conf_thresh": 0.25,
+      "per_class": {
+        "car": {
+          "AP@0.7": 0.8037,
+          "Precision": 0.9063,
+          "Recall": 0.8404,
+          "F1": 0.8721
+        },
+        "bus": {
+          "AP@0.7": 0.8857,
+          "Precision": 0.8932,
+          "Recall": 0.8839,
+          "F1": 0.8885
+        },
+        "van": {
+          "AP@0.7": 0.1678,
+          "Precision": 0.308,
+          "Recall": 0.2614,
+          "F1": 0.2828
+        },
+        "others": {
+          "AP@0.7": 0.4116,
+          "Precision": 0.8189,
+          "Recall": 0.3787,
+          "F1": 0.5179
+        }
+      }
+    },
+    "rainy": {
+      "mAP@0.7": 0.6475,
+      "mPrecision@0.7": 0.8303,
+      "mRecall@0.7": 0.6479,
+      "mF1@0.7": 0.6878,
+      "eval_conf_thresh": 0.25,
+      "per_class": {
+        "car": {
+          "AP@0.7": 0.7977,
+          "Precision": 0.8917,
+          "Recall": 0.8153,
+          "F1": 0.8518
+        },
+        "bus": {
+          "AP@0.7": 0.9024,
+          "Precision": 0.8414,
+          "Recall": 0.9196,
+          "F1": 0.8788
+        },
+        "van": {
+          "AP@0.7": 0.708,
+          "Precision": 0.8737,
+          "Recall": 0.7177,
+          "F1": 0.788
+        },
+        "others": {
+          "AP@0.7": 0.1818,
+          "Precision": 0.7143,
+          "Recall": 0.1389,
+          "F1": 0.2326
+        }
+      }
+    },
+    "sunny": {
+      "mAP@0.7": 0.7891,
+      "mPrecision@0.7": 0.8737,
+      "mRecall@0.7": 0.8171,
+      "mF1@0.7": 0.8443,
+      "eval_conf_thresh": 0.25,
+      "per_class": {
+        "car": {
+          "AP@0.7": 0.8889,
+          "Precision": 0.9098,
+          "Recall": 0.8897,
+          "F1": 0.8997
+        },
+        "bus": {
+          "AP@0.7": 0.8102,
+          "Precision": 0.9067,
+          "Recall": 0.8344,
+          "F1": 0.8691
+        },
+        "van": {
+          "AP@0.7": 0.6682,
+          "Precision": 0.8047,
+          "Recall": 0.7273,
+          "F1": 0.764
+        },
+        "others": {
+          "AP@0.7": null,
+          "Precision": null,
+          "Recall": null,
+          "F1": null
+        }
+      }
+    }
+  }
+}

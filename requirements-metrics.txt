@@ -1,0 +1,2 @@
+# Bản metric API đã kiểm tra với NumPy 2.x; không dùng raw master cũ có np.float.
+trackeval==1.3.0

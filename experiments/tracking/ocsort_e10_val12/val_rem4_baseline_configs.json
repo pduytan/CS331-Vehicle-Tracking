@@ -1,0 +1,19 @@
+[
+  {
+    "config_id": "dt0.05_mh3_ma30_iou0.30_in0.20_dlt3_af-iou",
+    "params": {
+      "det_thresh": 0.05,
+      "max_age": 30,
+      "min_hits": 3,
+      "iou_threshold": 0.3,
+      "delta_t": 3,
+      "asso_func": "iou",
+      "inertia": 0.2,
+      "use_byte": false
+    },
+    "params_hash": "f26c529f",
+    "base_config_id": "dt0.05_mh3_ma30_iou0.30_in0.20_dlt3_af-iou",
+    "is_baseline_ref": true,
+    "in_grid": false
+  }
+]

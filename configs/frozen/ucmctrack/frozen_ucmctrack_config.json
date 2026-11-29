@@ -1,0 +1,31 @@
+{
+    "status":  "FROZEN_READY_FOR_TEST",
+    "tracker":  "UCMCTrack",
+    "freeze_version":  "ucmctrack-val-frozen-v3-cmc",
+    "selected_config_id":  "v3_cmc_fix_coasting",
+    "selection_split":  "val_12",
+    "calibration_method":  "homography",
+    "detector_run_name":  "E10-yolo26l-full-masked-rfs",
+    "detector_dataset_version":  "v1.2_masked_rfs",
+    "source_repo":  "https://github.com/zaabinh/CS331-Vehicle-Tracking",
+    "source_commit":  "e1f77470606d2d02ca298d6ee3172fa845d5ee34",
+    "upstream_repo":  "https://github.com/corfyi/UCMCTrack",
+    "upstream_commit":  "7851a49078a6666725d1bda670f0046fcc0d715f",
+    "frozen_params":  {
+                          "conf":  0.05,
+                          "high_score":  0.6,
+                          "a1":  40,
+                          "a2":  40,
+                          "wx":  10,
+                          "wy":  10,
+                          "vmax":  15,
+                          "max_age":  30,
+                          "fps":  25,
+                          "hp":  true,
+                          "interpolation":  false,
+                          "cmc":  true,
+                          "boundary_sigma":  10,
+                          "class_mode":  "shared_vote",
+                          "fix_coasting":  true
+                      }
+}

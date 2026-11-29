@@ -1,0 +1,12 @@
+{
+  "model_weights": "yolo26s.pt",
+  "data": "/content/ua-detrac/detection/data.yaml",
+  "epochs": 50,
+  "imgsz": 960,
+  "batch": 16,
+  "seed": 42,
+  "project": "/content/drive/MyDrive/CS331-Vehicle-Tracking/outputs/detection_runs",
+  "name": "yolo26s_n1000_seed42_img960",
+  "exist_ok": false,
+  "save": true
+}

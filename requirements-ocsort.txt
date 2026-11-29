@@ -1,0 +1,8 @@
+# Optional OC-SORT backend dependencies; source is vendored at a fixed commit.
+# Install alongside requirements.txt for the complete project/Colab pipeline.
+# LAP is optional upstream; this initial environment uses the SciPy fallback.
+filterpy==1.4.5
+numpy>=2,<3
+scipy>=1.13,<2
+matplotlib>=3.8,<4
+PyYAML>=6,<7

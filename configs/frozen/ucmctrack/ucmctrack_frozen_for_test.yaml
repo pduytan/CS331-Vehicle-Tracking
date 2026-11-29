@@ -1,0 +1,26 @@
+# Val-frozen UCMCTrack configuration (v3_cmc + fix_coasting)
+# Selected on Val-12 ONLY in zaabinh/CS331-Vehicle-Tracking (do not tune on Test).
+tracking:
+  algorithm: UCMCTrack
+  variant: v3_cmc
+  calibration_method: homography
+  source_repo: https://github.com/zaabinh/CS331-Vehicle-Tracking
+  source_commit: e1f77470606d2d02ca298d6ee3172fa845d5ee34
+  upstream_repo: https://github.com/corfyi/UCMCTrack
+  upstream_commit: 7851a49078a6666725d1bda670f0046fcc0d715f
+  parameters:
+    conf: 0.05
+    high_score: 0.6
+    a1: 40.0
+    a2: 40.0
+    wx: 10.0
+    wy: 10.0
+    vmax: 15.0
+    max_age: 30
+    fps: 25
+    hp: true
+    interpolation: false
+    cmc: true
+    boundary_sigma: 10.0
+    class_mode: shared_vote
+    fix_coasting: true

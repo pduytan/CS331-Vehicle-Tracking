@@ -1,0 +1,58 @@
+{
+  "batch_run_id": "20261129_043547",
+  "detector_run_name": "E10-yolo26l-full-masked-rfs",
+  "detections_drive": "/content/drive/MyDrive/CS331_Colab/detections_E10-yolo26l-full-masked-rfs_best_nmsTrue",
+  "batch_sequences": [
+    "MVI_20012",
+    "MVI_20051",
+    "MVI_20061",
+    "MVI_39771",
+    "MVI_39781",
+    "MVI_40991",
+    "MVI_63521",
+    "MVI_63554"
+  ],
+  "runs": [
+    {
+      "sequence": "MVI_20012",
+      "run_name": "MVI_20012_ocsort_detector_20261129_043547_277400",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_20012_ocsort_detector_20261129_043547_277400"
+    },
+    {
+      "sequence": "MVI_20051",
+      "run_name": "MVI_20051_ocsort_detector_20261129_043754_367456",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_20051_ocsort_detector_20261129_043754_367456"
+    },
+    {
+      "sequence": "MVI_20061",
+      "run_name": "MVI_20061_ocsort_detector_20261129_043832_935214",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_20061_ocsort_detector_20261129_043832_935214"
+    },
+    {
+      "sequence": "MVI_39771",
+      "run_name": "MVI_39771_ocsort_detector_20261129_044039_441972",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_39771_ocsort_detector_20261129_044039_441972"
+    },
+    {
+      "sequence": "MVI_39781",
+      "run_name": "MVI_39781_ocsort_detector_20261129_044219_282211",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_39781_ocsort_detector_20261129_044219_282211"
+    },
+    {
+      "sequence": "MVI_40991",
+      "run_name": "MVI_40991_ocsort_detector_20261129_044439_845911",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_40991_ocsort_detector_20261129_044439_845911"
+    },
+    {
+      "sequence": "MVI_63521",
+      "run_name": "MVI_63521_ocsort_detector_20261129_044651_095260",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_63521_ocsort_detector_20261129_044651_095260"
+    },
+    {
+      "sequence": "MVI_63554",
+      "run_name": "MVI_63554_ocsort_detector_20261129_044914_607394",
+      "save_dir": "/content/drive/MyDrive/CS331_Colab/results/MVI_63554_ocsort_detector_20261129_044914_607394"
+    }
+  ],
+  "created_utc": "2026-11-29T04:51:11.406131+00:00"
+}

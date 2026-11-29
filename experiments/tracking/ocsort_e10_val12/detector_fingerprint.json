@@ -1,0 +1,7 @@
+{
+  "detections_dir_name": "detections_E10-yolo26l-full-masked-rfs_best_nmsTrue",
+  "detections_drive": "/content/drive/MyDrive/CS331_Colab/detections_E10-yolo26l-full-masked-rfs_best_nmsTrue",
+  "handoff_run_name": "E10-yolo26l-full-masked-rfs",
+  "handoff_sha256": "9545c8279545373d980954e7ec3c4154348797173bd9a1ea9d023ba3145a647b",
+  "recorded_at_utc": "2026-11-29T04:51:14.987459+00:00"
+}

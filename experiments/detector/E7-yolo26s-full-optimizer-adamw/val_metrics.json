@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "split": "val",
+    "num_frames": 15274,
+    "num_sequences": 12,
+    "ignore_mode": "post_match",
+    "eval_conf_thresh": 0.25,
+    "op_iou_thresh": 0.7,
+    "agnostic_nms_iou": 0.7,
+    "gt_load_stats": {
+      "total_split_entries": 15274,
+      "excluded_unannotated": 0,
+      "excluded_target_seq": 0,
+      "evaluated_frames": 15274,
+      "total_gt_boxes": 124562
+    }
+  },
+  "overall": {
+    "mAP@0.5": 0.8137,
+    "mAP@0.5:0.95": 0.6464,
+    "AP@0.7": 0.7586,
+    "vehicle_AP@0.7": 0.8848,
+    "Precision": 0.8329,
+    "Recall": 0.7616,
+    "gt_count": 124562,
+    "per_class": {
+      "car": {
+        "AP@0.5": 0.9535,
+        "AP@0.5:0.95": 0.704,
+        "AP@0.7": 0.8664,
+        "Precision": 0.8465,
+        "Recall": 0.8532,
+        "gt_count": 101223
+      },
+      "bus": {
+        "AP@0.5": 0.95,
+        "AP@0.5:0.95": 0.7972,
+        "AP@0.7": 0.8897,
+        "Precision": 0.916,
+        "Recall": 0.9082,
+        "gt_count": 11498
+      },
+      "van": {
+        "AP@0.5": 0.8327,
+        "AP@0.5:0.95": 0.6769,
+        "AP@0.7": 0.7775,
+        "Precision": 0.8663,
+        "Recall": 0.8376,
+        "gt_count": 11016
+      },
+      "others": {
+        "AP@0.5": 0.5186,
+        "AP@0.5:0.95": 0.4077,
+        "AP@0.7": 0.5008,
+        "Precision": 0.7029,
+        "Recall": 0.4473,
+        "gt_count": 825
+      }
+    }
+  },
+  "by_weather": {
+    "night": {
+      "mAP@0.5": 0.6732,
+      "mAP@0.5:0.95": 0.5103,
+      "AP@0.7": 0.6326,
+      "vehicle_AP@0.7": 0.8641,
+      "Precision": 0.7374,
+      "Recall": 0.6273,
+      "gt_count": 27845,
+      "per_class": {
+        "car": {
+          "AP@0.5": 0.9458,
+          "AP@0.5:0.95": 0.6702,
+          "AP@0.7": 0.8573,
+          "Precision": 0.8846,
+          "Recall": 0.8428,
+          "gt_count": 22875
+        },
+        "bus": {
+          "AP@0.5": 0.9073,
+          "AP@0.5:0.95": 0.7458,
+          "AP@0.7": 0.8543,
+          "Precision": 0.8947,
+          "Recall": 0.8871,
+          "gt_count": 3869
+        },
+        "van": {
+          "AP@0.5": 0.3059,
+          "AP@0.5:0.95": 0.2159,
+          "AP@0.7": 0.3171,
+          "Precision": 0.3853,
+          "Recall": 0.3466,
+          "gt_count": 528
+        },
+        "others": {
+          "AP@0.5": 0.5339,
+          "AP@0.5:0.95": 0.4093,
+          "AP@0.7": 0.5016,
+          "Precision": 0.7848,
+          "Recall": 0.4328,
+          "gt_count": 573
+        }
+      }
+    },
+    "rainy": {
+      "mAP@0.5": 0.8451,
+      "mAP@0.5:0.95": 0.6733,
+      "AP@0.7": 0.783,
+      "vehicle_AP@0.7": 0.8521,
+      "Precision": 0.8772,
+      "Recall": 0.7713,
+      "gt_count": 61560,
+      "per_class": {
+        "car": {
+          "AP@0.5": 0.9522,
+          "AP@0.5:0.95": 0.6804,
+          "AP@0.7": 0.7839,
+          "Precision": 0.8137,
+          "Recall": 0.8074,
+          "gt_count": 49799
+        },
+        "bus": {
+          "AP@0.5": 0.9547,
+          "AP@0.5:0.95": 0.82,
+          "AP@0.7": 0.9073,
+          "Precision": 0.9325,
+          "Recall": 0.9228,
+          "gt_count": 3819
+        },
+        "van": {
+          "AP@0.5": 0.8729,
+          "AP@0.5:0.95": 0.7174,
+          "AP@0.7": 0.8586,
+          "Precision": 0.8982,
+          "Recall": 0.875,
+          "gt_count": 7690
+        },
+        "others": {
+          "AP@0.5": 0.6005,
+          "AP@0.5:0.95": 0.4755,
+          "AP@0.7": 0.5823,
+          "Precision": 0.8643,
+          "Recall": 0.4802,
+          "gt_count": 252
+        }
+      }
+    },
+    "sunny": {
+      "mAP@0.5": 0.9357,
+      "mAP@0.5:0.95": 0.7649,
+      "AP@0.7": 0.8637,
+      "vehicle_AP@0.7": 0.9009,
+      "Precision": 0.8852,
+      "Recall": 0.8947,
+      "gt_count": 35157,
+      "per_class": {
+        "car": {
+          "AP@0.5": 0.9637,
+          "AP@0.5:0.95": 0.7707,
+          "AP@0.7": 0.8958,
+          "Precision": 0.8722,
+          "Recall": 0.9414,
+          "gt_count": 28549
+        },
+        "bus": {
+          "AP@0.5": 0.993,
+          "AP@0.5:0.95": 0.8272,
+          "AP@0.7": 0.8999,
+          "Precision": 0.921,
+          "Recall": 0.9152,
+          "gt_count": 3810
+        },
+        "van": {
+          "AP@0.5": 0.8505,
+          "AP@0.5:0.95": 0.6968,
+          "AP@0.7": 0.7955,
+          "Precision": 0.8625,
+          "Recall": 0.8274,
+          "gt_count": 2798
+        },
+        "others": {
+          "AP@0.5": null,
+          "AP@0.5:0.95": null,
+          "AP@0.7": null,
+          "Precision": null,
+          "Recall": null,
+          "gt_count": 0
+        }
+      }
+    }
+  },
+  "warnings": [
+    "Weather \"sunny\" (val) có 0 GT cho lớp ['others']; bỏ qua khỏi macro mean."
+  ],
+  "checkpoint": "/content/drive/MyDrive/CS331-Vehicle-Tracking/outputs/detection_runs/E7-yolo26s-full-optimizer-adamw/weights/best.pt"
+}

@@ -1,0 +1,64 @@
+{
+  "night": {
+    "proportions": {
+      "none": 0.095,
+      "one_class": 0.83,
+      "multi_class": 0.076
+    },
+    "total": 528,
+    "combos": [
+      [
+        "car+van",
+        28
+      ],
+      [
+        "bus+van",
+        12
+      ]
+    ]
+  },
+  "rainy": {
+    "proportions": {
+      "multi_class": 0.233,
+      "one_class": 0.579,
+      "none": 0.187
+    },
+    "total": 7690,
+    "combos": [
+      [
+        "car+van",
+        1787
+      ],
+      [
+        "others+van",
+        5
+      ],
+      [
+        "car+others",
+        2
+      ]
+    ]
+  },
+  "sunny": {
+    "proportions": {
+      "none": 0.103,
+      "one_class": 0.857,
+      "multi_class": 0.04
+    },
+    "total": 2798,
+    "combos": [
+      [
+        "car+van",
+        81
+      ],
+      [
+        "others+van",
+        30
+      ],
+      [
+        "bus+van",
+        1
+      ]
+    ]
+  }
+}

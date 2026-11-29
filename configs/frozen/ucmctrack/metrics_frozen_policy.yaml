@@ -1,0 +1,10 @@
+# Bước 6: đọc bundle Bước 5, không chạy lại tracker hoặc lọc ignore lần nữa.
+input:
+  bundle_dir: null
+  detection_source: detector_predictions
+metrics:
+  clear_iou_threshold: 0.7
+  identity_iou_threshold: 0.7
+  hota_thresholds: standard  # Lấy dải alpha của thư viện, không ép về 0.7.
+output:
+  root_dir: outputs/metrics
