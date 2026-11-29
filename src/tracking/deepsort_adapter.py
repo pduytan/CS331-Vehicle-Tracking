@@ -28,6 +28,7 @@ class DeepSortConfig:
     max_iou_distance: float = 0.7
     nn_budget: int = 100
     nms_max_overlap: float = 1.0
+    min_confidence: float = 0.0
     embedder: str = "mobilenet"
     embedder_gpu: bool = False
     half: bool = False
@@ -46,6 +47,9 @@ class DeepSortConfig:
         _check_finite("nms_max_overlap", self.nms_max_overlap)
         if self.nms_max_overlap != 1.0:
             raise ValueError("Baseline requires nms_max_overlap=1.0")
+        _check_finite("min_confidence", self.min_confidence)
+        if not 0.0 <= self.min_confidence <= 1.0:
+            raise ValueError("min_confidence must be in [0, 1]")
         if self.embedder != "mobilenet":
             raise ValueError("This baseline supports only the mobilenet embedder")
         for name in ("embedder_gpu", "half", "bgr"):
@@ -139,13 +143,16 @@ class DeepSortAdapter:
 
         Model có thể được nạp lại: gọi ở đầu sequence, không gọi mỗi frame.
         """
-        backend = self._factory(**asdict(self.config))
+        backend_kwargs = asdict(self.config)
+        backend_kwargs.pop("min_confidence", None)
+        backend = self._factory(**backend_kwargs)
         self._backend = backend
         self._last_frame_id = 0
         self._needs_reset = False
 
     def update(
-        self, frame_id: int, frame: "np.ndarray", detections: list[Detection]
+        self, frame_id: int, frame: "np.ndarray | None", detections: list[Detection],
+        *, embeds: list | None = None,
     ) -> list[Track]:
         """Cập nhật đúng một frame; không được bỏ qua frame có detections=[]."""
         import numpy as np
@@ -155,33 +162,52 @@ class DeepSortAdapter:
         _check_integer("frame_id", frame_id, minimum=1)
         if frame_id != self._last_frame_id + 1:
             raise ValueError(f"Expected frame {self._last_frame_id + 1}, got {frame_id}")
-        if (not isinstance(frame, np.ndarray) or frame.dtype != np.uint8
-                or frame.ndim != 3 or frame.shape[2] != 3
-                or frame.shape[0] == 0 or frame.shape[1] == 0):
-            raise ValueError("frame must be a non-empty BGR uint8 image of shape HxWx3")
 
-        height, width = frame.shape[:2]
+        if embeds is not None and len(embeds) != len(detections):
+            raise ValueError("embeds length must match detections length")
+
+        if embeds is None or frame is not None:
+            if (not isinstance(frame, np.ndarray) or frame.dtype != np.uint8
+                    or frame.ndim != 3 or frame.shape[2] != 3
+                    or frame.shape[0] == 0 or frame.shape[1] == 0):
+                raise ValueError("frame must be a non-empty BGR uint8 image of shape HxWx3")
+            height, width = frame.shape[:2]
+        else:
+            height, width = None, None
+
+        min_conf = self.config.min_confidence
         raw_detections = []
-        for detection in detections:
+        filtered_embeds = [] if embeds is not None else None
+        for idx, detection in enumerate(detections):
             if not isinstance(detection, Detection):
                 raise TypeError("detections must contain Detection objects")
             if detection.frame_id != frame_id:
                 raise ValueError("Detection frame_id does not match the current frame")
             box = detection.bbox
-            if box.x1 < 0 or box.y1 < 0 or box.x2 > width or box.y2 > height:
-                raise ValueError("Detection bounding box exceeds current image bounds")
+            if height is not None and width is not None:
+                if box.x1 < 0 or box.y1 < 0 or box.x2 > width or box.y2 > height:
+                    raise ValueError("Detection bounding box exceeds current image bounds")
+            elif box.x1 < 0 or box.y1 < 0:
+                raise ValueError("Detection bounding box must have non-negative coordinates")
             # Backend cắt crop bằng int(width/height). Box dưới 1 pixel sẽ tạo crop rỗng.
             if int(box.width) < 1 or int(box.height) < 1:
                 raise ValueError("Detection must have width/height >= 1 pixel for embedding")
+            if detection.confidence < min_conf:
+                continue
             raw_detections.append((
                 [box.x1, box.y1, box.width, box.height],
                 detection.confidence, detection.class_id,
             ))
+            if filtered_embeds is not None:
+                filtered_embeds.append(embeds[idx])
 
         # Sau khi backend đã đổi trạng thái, lỗi không được khắc phục bằng cách
         # phát lại cùng frame. Nếu lỗi xảy ra, yêu cầu reset và chạy lại sequence.
         self._needs_reset = True
-        backend_tracks = self._backend.update_tracks(raw_detections, frame=frame)
+        if filtered_embeds is not None:
+            backend_tracks = self._backend.update_tracks(raw_detections, embeds=filtered_embeds)
+        else:
+            backend_tracks = self._backend.update_tracks(raw_detections, frame=frame)
         tracks = []
         seen_ids = set()
         for backend_track in backend_tracks:

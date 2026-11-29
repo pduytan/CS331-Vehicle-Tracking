@@ -36,6 +36,7 @@ tracking:
     max_iou_distance: 0.7       # Chi phí 1-IoU, không phải ngưỡng IoU trực tiếp.
     nn_budget: 100              # Số đặc trưng lịch sử tối đa cho mỗi track.
     nms_max_overlap: 1.0        # Tắt NMS bổ sung, giữ nguyên detection cache.
+    min_confidence: 0.0         # Ngưỡng lọc confidence đầu vào (0.0 giữ nguyên cache baseline).
     embedder: mobilenet
     embedder_gpu: false         # Baseline kiểm tra ban đầu trên CPU.
     half: false                # Số thực 32-bit.
