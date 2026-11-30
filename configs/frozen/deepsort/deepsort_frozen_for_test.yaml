@@ -1,0 +1,45 @@
+dataset:
+  name: UA-DETRAC
+  classes_file: configs/data/classes.yaml
+  sequence:
+    directory: null
+    detections_file: null
+detection_cache:
+  format: csv
+  columns:
+  - frame_id
+  - class_id
+  - confidence
+  - x1
+  - y1
+  - x2
+  - y2
+  frame_id_start: 1
+  bbox_format: xyxy
+  coordinate_origin: 0
+  coordinate_space: original_image_pixels
+tracking:
+  algorithm: DeepSORT
+  class_mode: class_agnostic
+  implementation: deep-sort-realtime
+  reid_weights: null
+  output_policy: confirmed_matched_detection
+  parameters:
+    max_age: 30
+    n_init: 3
+    max_cosine_distance: 0.5
+    max_iou_distance: 0.8
+    nn_budget: 100
+    nms_max_overlap: 1.0
+    min_confidence: 0.4
+    embedder: mobilenet
+    embedder_gpu: true
+    half: false
+    bgr: true
+output:
+  root_dir: outputs/deepsort
+visualization:
+  show_class: true
+  show_confidence: true
+  show_ignore_regions: true
+  ignored_regions_file: null

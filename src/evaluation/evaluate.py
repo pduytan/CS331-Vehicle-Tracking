@@ -9,6 +9,7 @@ import re
 import sys
 
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 import yaml
 
 from data.utils import sha256
@@ -25,7 +26,106 @@ def _threshold(value, name: str) -> float:
     return float(value)
 
 
-def evaluate_data(data: dict, clear_iou: float = 0.7, identity_iou: float = 0.7) -> dict:
+def make_clear_metric(clear_iou: float = 0.7, *, clear_empty_frame_reset: bool = False):
+    """Build TrackEval CLEAR metric, optionally resetting prev_timestep_tracker_id on empty frames."""
+    import trackeval
+
+    cfg = {"THRESHOLD": clear_iou, "PRINT_CONFIG": False}
+    if not clear_empty_frame_reset:
+        return trackeval.metrics.CLEAR(cfg)
+
+    class _EmptyFrameResetCLEAR(trackeval.metrics.CLEAR):
+        """Matches CLEAR with UCMC_LOCAL_PATCHES empty-frame state reset for Protocol v2 parity."""
+
+        @trackeval._timing.time
+        def eval_sequence(self, data):
+            res = {}
+            for field in self.fields:
+                res[field] = 0
+
+            if data["num_tracker_dets"] == 0:
+                res["CLR_FN"] = data["num_gt_dets"]
+                res["ML"] = data["num_gt_ids"]
+                res["MLR"] = 1.0
+                return res
+            if data["num_gt_dets"] == 0:
+                res["CLR_FP"] = data["num_tracker_dets"]
+                res["MLR"] = 1.0
+                return res
+
+            num_gt_ids = data["num_gt_ids"]
+            gt_id_count = np.zeros(num_gt_ids)
+            gt_matched_count = np.zeros(num_gt_ids)
+            gt_frag_count = np.zeros(num_gt_ids)
+
+            prev_tracker_id = np.nan * np.zeros(num_gt_ids)
+            prev_timestep_tracker_id = np.nan * np.zeros(num_gt_ids)
+
+            for t, (gt_ids_t, tracker_ids_t) in enumerate(zip(data["gt_ids"], data["tracker_ids"])):
+                if len(gt_ids_t) == 0:
+                    res["CLR_FP"] += len(tracker_ids_t)
+                    prev_timestep_tracker_id[:] = np.nan
+                    continue
+                if len(tracker_ids_t) == 0:
+                    res["CLR_FN"] += len(gt_ids_t)
+                    gt_id_count[gt_ids_t] += 1
+                    prev_timestep_tracker_id[:] = np.nan
+                    continue
+
+                similarity = data["similarity_scores"][t]
+                score_mat = (tracker_ids_t[np.newaxis, :] == prev_timestep_tracker_id[gt_ids_t[:, np.newaxis]])
+                score_mat = 1000 * score_mat + similarity
+                score_mat[similarity < self.threshold - np.finfo("float").eps] = 0
+
+                match_rows, match_cols = linear_sum_assignment(-score_mat)
+                actually_matched_mask = score_mat[match_rows, match_cols] > 0 + np.finfo("float").eps
+                match_rows = match_rows[actually_matched_mask]
+                match_cols = match_cols[actually_matched_mask]
+
+                matched_gt_ids = gt_ids_t[match_rows]
+                matched_tracker_ids = tracker_ids_t[match_cols]
+
+                prev_matched_tracker_ids = prev_tracker_id[matched_gt_ids]
+                is_idsw = (np.logical_not(np.isnan(prev_matched_tracker_ids))) & (
+                    np.not_equal(matched_tracker_ids, prev_matched_tracker_ids)
+                )
+                res["IDSW"] += np.sum(is_idsw)
+
+                gt_id_count[gt_ids_t] += 1
+                gt_matched_count[matched_gt_ids] += 1
+                not_previously_tracked = np.isnan(prev_timestep_tracker_id)
+                prev_tracker_id[matched_gt_ids] = matched_tracker_ids
+                prev_timestep_tracker_id[:] = np.nan
+                prev_timestep_tracker_id[matched_gt_ids] = matched_tracker_ids
+                currently_tracked = np.logical_not(np.isnan(prev_timestep_tracker_id))
+                gt_frag_count += np.logical_and(not_previously_tracked, currently_tracked)
+
+                num_matches = len(matched_gt_ids)
+                res["CLR_TP"] += num_matches
+                res["CLR_FN"] += len(gt_ids_t) - num_matches
+                res["CLR_FP"] += len(tracker_ids_t) - num_matches
+                if num_matches > 0:
+                    res["MOTP_sum"] += sum(similarity[match_rows, match_cols])
+
+            tracked_ratio = gt_matched_count[gt_id_count > 0] / gt_id_count[gt_id_count > 0]
+            res["MT"] = np.sum(np.greater(tracked_ratio, 0.8))
+            res["PT"] = np.sum(np.greater_equal(tracked_ratio, 0.2)) - res["MT"]
+            res["ML"] = num_gt_ids - res["MT"] - res["PT"]
+            res["Frag"] = np.sum(np.subtract(gt_frag_count[gt_frag_count > 0], 1))
+            res["MOTP"] = res["MOTP_sum"] / np.maximum(1.0, res["CLR_TP"])
+            res["CLR_Frames"] = data["num_timesteps"]
+            return self._compute_final_fields(res)
+
+    return _EmptyFrameResetCLEAR(cfg)
+
+
+def evaluate_data(
+    data: dict,
+    clear_iou: float = 0.7,
+    identity_iou: float = 0.7,
+    *,
+    clear_empty_frame_reset: bool = False,
+) -> dict:
     """Nhận dữ liệu adapter và trả toàn bộ kết quả engine, đơn vị tỷ lệ gốc.
 
     HOTA giữ dải alpha của thư viện; CLEAR/Identity được cấu hình riêng.
@@ -40,9 +140,10 @@ def evaluate_data(data: dict, clear_iou: float = 0.7, identity_iou: float = 0.7)
     if version("trackeval") != TRACK_EVAL_VERSION:
         raise RuntimeError(f"Expected trackeval=={TRACK_EVAL_VERSION}; install requirements-metrics.txt")
     hota = trackeval.metrics.HOTA()
+    clear = make_clear_metric(clear_iou, clear_empty_frame_reset=clear_empty_frame_reset)
     return {
         "HOTA": hota.eval_sequence(data),
-        "CLEAR": trackeval.metrics.CLEAR({"THRESHOLD": clear_iou, "PRINT_CONFIG": False}).eval_sequence(data),
+        "CLEAR": clear.eval_sequence(data),
         "Identity": trackeval.metrics.Identity({"THRESHOLD": identity_iou, "PRINT_CONFIG": False}).eval_sequence(data),
         "hota_thresholds": hota.array_labels.copy(),
     }
@@ -89,6 +190,9 @@ def evaluate_bundle(config_path: str | Path, run_name: str,
     metrics_config = config["metrics"]
     clear_iou = _threshold(metrics_config.get("clear_iou_threshold"), "clear_iou_threshold")
     identity_iou = _threshold(metrics_config.get("identity_iou_threshold"), "identity_iou_threshold")
+    clear_empty_frame_reset = metrics_config.get("clear_empty_frame_reset", False)
+    if not isinstance(clear_empty_frame_reset, bool):
+        raise ValueError("clear_empty_frame_reset must be a boolean")
     if metrics_config.get("hota_thresholds") != "standard":
         raise ValueError("hota_thresholds must be standard")
     data, audit, files = load_metric_bundle(bundle)
@@ -100,7 +204,9 @@ def evaluate_bundle(config_path: str | Path, run_name: str,
         raise ValueError("Metrics output must not contain its source config")
     if destination.exists():
         raise FileExistsError(f"Metrics run already exists: {destination}")
-    results = evaluate_data(data, clear_iou, identity_iou)
+    results = evaluate_data(
+        data, clear_iou, identity_iou, clear_empty_frame_reset=clear_empty_frame_reset
+    )
     h, c, identity = results["HOTA"], results["CLEAR"], results["Identity"]
     rates = {
         "HOTA": float(np.mean(h["HOTA"])), "DetA": float(np.mean(h["DetA"])),
@@ -121,6 +227,7 @@ def evaluate_bundle(config_path: str | Path, run_name: str,
         "trackeval_version": version("trackeval"), "python": sys.version.split()[0],
         "packages": {package: version(package) for package in ("numpy", "scipy", "trackeval")},
         "metric_config": {"clear_iou_threshold": clear_iou, "identity_iou_threshold": identity_iou,
+                          "clear_empty_frame_reset": clear_empty_frame_reset,
                           "hota_thresholds": _json_value(results["hota_thresholds"])},
         "units": {"metrics_json_rates": "fraction", "summary_csv_rates": "percent",
                   "error_fields": "integer counts", "MOTP": "mean matched-box IoU, higher is better"},

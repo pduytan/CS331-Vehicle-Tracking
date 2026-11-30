@@ -87,10 +87,16 @@ def load_metric_bundle(bundle_dir: str | Path) -> tuple[dict, dict, dict[str, Pa
     report = json.loads(files["preparation_report.json"].read_text(encoding="utf-8"))
     if report.get("status") != "prepared" or report.get("requires_evaluated_frame_mask") is not True:
         raise ValueError("Bundle must be prepared and explicitly require the evaluated frame mask")
-    expected = {"class_mode": "class_agnostic", "evaluation_class_id": 1,
-                "coordinate_origin": 0, "frame_policy": "explicit_evaluated_frame_list",
-                "ignore_policy": "filter_predictions_only"}
-    if report.get("policy") != expected:
+    expected_base = {"class_mode": "class_agnostic", "evaluation_class_id": 1,
+                     "coordinate_origin": 0, "frame_policy": "explicit_evaluated_frame_list"}
+    allowed_ignore_policies = ("filter_predictions_only", "filter_gt_and_predictions")
+    policy = report.get("policy")
+    if (not isinstance(policy, dict)
+            or set(policy.keys()) != {*expected_base.keys(), "ignore_policy"}
+            or any(policy.get(key) != value or type(policy.get(key)) is not type(value)
+                   for key, value in expected_base.items())
+            or type(policy.get("ignore_policy")) is not str
+            or policy.get("ignore_policy") not in allowed_ignore_policies):
         raise ValueError("Bundle has an unsupported preparation policy")
     metadata = SequenceMetadata(**json.loads(files["sequence_info.json"].read_text(encoding="utf-8")))
     if metadata.name != report.get("sequence") or Path(metadata.name).name != metadata.name:
@@ -115,7 +121,7 @@ def load_metric_bundle(bundle_dir: str | Path) -> tuple[dict, dict, dict[str, Pa
             raise ValueError(f"Bundle count mismatch for {name}: report={counts[name]}, actual={actual}")
     data = build_metric_data(gt, predictions, sorted(evaluated))
     audit = {"sequence": asdict(metadata), "evaluated_frame_ids": sorted(evaluated),
-             "excluded_frame_ids": sorted(excluded), "preparation_policy": expected,
+             "excluded_frame_ids": sorted(excluded), "preparation_policy": policy,
              "gt_rows_read": len(gt), "prediction_rows_read": len(predictions),
              "gt_rows_evaluated": data["num_gt_dets"], "prediction_rows_evaluated": data["num_tracker_dets"],
              "num_gt_ids": data["num_gt_ids"], "num_tracker_ids": data["num_tracker_ids"],

@@ -149,13 +149,19 @@ def prepare_evaluation(
         if inputs.get(key) is None:
             raise ValueError(f"{path}: inputs.{key} must be filled")
         sources[key] = absolute(inputs[key])
-    expected = {"class_mode": "class_agnostic", "evaluation_class_id": 1,
-                "coordinate_origin": 0, "frame_policy": "explicit_evaluated_frame_list",
-                "ignore_policy": "filter_predictions_only"}
-    if config.get("policy") != expected or any(
-        type(config["policy"][key]) is not type(value) for key, value in expected.items()
-    ):
+    expected_base = {"class_mode": "class_agnostic", "evaluation_class_id": 1,
+                     "coordinate_origin": 0, "frame_policy": "explicit_evaluated_frame_list"}
+    allowed_ignore_policies = ("filter_predictions_only", "filter_gt_and_predictions")
+    policy_cfg = config.get("policy")
+    if (not isinstance(policy_cfg, dict)
+            or set(policy_cfg.keys()) != {*expected_base.keys(), "ignore_policy"}
+            or any(policy_cfg.get(key) != value or type(policy_cfg.get(key)) is not type(value)
+                   for key, value in expected_base.items())
+            or type(policy_cfg.get("ignore_policy")) is not str
+            or policy_cfg.get("ignore_policy") not in allowed_ignore_policies):
         raise ValueError("Unsupported evaluation policy; review the baseline policy explicitly")
+    ignore_policy = policy_cfg["ignore_policy"]
+    expected = {**expected_base, "ignore_policy": ignore_policy}
     classes_document = yaml.safe_load(sources["classes_file"].read_text(encoding="utf-8-sig"))
     classes = classes_document.get("classes") if isinstance(classes_document, dict) else None
     if (not isinstance(classes, dict) or not classes or any(type(k) is not int for k in classes)
@@ -167,9 +173,13 @@ def prepare_evaluation(
     if not isinstance(preprocessing, dict):
         raise ValueError("Preprocessing must be a mapping")
     ignore_config = preprocessing.get("ignored_regions", {})
+    allowed_preproc_eval_policies = (
+        "filter_predictions_at_50_percent_overlap",
+        "filter_gt_and_predictions_at_50_percent_overlap",
+    )
     if (preprocessing.get("unannotated_frame_policy") != "exclude_from_detection_and_evaluation"
             or not isinstance(ignore_config, dict)
-            or ignore_config.get("evaluation_policy") != "filter_predictions_at_50_percent_overlap"):
+            or ignore_config.get("evaluation_policy") not in allowed_preproc_eval_policies):
         raise ValueError("Unsupported preprocessing evaluation policy")
     threshold = ignore_config.get("overlap_threshold")
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or threshold != 0.5:
@@ -190,18 +200,34 @@ def prepare_evaluation(
     regions = _regions(sources["ignored_regions_file"], metadata.name)
     on_evaluated_frames = [item for item in predictions if item.frame_id in evaluated]
 
-    # Chỉ lọc box có phần nhìn thấy trong ảnh. Box hoàn toàn ngoài ảnh không có
-    # mẫu số overlap: giữ lại để evaluator có thể tính FP, không âm thầm bỏ đi.
-    candidates, outside = [], []
-    for index, item in enumerate(on_evaluated_frames):
-        box = item.bbox
-        if box.x1 >= metadata.width or box.y1 >= metadata.height or box.x2 <= 0 or box.y2 <= 0:
-            outside.append(index)
-        else:
-            candidates.append((box.x1, box.y1, box.width, box.height, index))
-    kept = filter_ignored_boxes(candidates, regions, metadata.width, metadata.height, threshold)
-    kept_indices = {int(box[4]) for box in kept} | set(outside)
-    filtered = [item for index, item in enumerate(on_evaluated_frames) if index in kept_indices]
+    if ignore_policy == "filter_gt_and_predictions":
+        # Protocol v2: lọc ignore đối xứng cả GT và prediction với cùng union ignore mask (>= 50% visible area).
+        gt_candidates = [(item.left, item.top, item.width, item.height, idx) for idx, item in enumerate(gt)]
+        gt_kept = filter_ignored_boxes(gt_candidates, regions, metadata.width, metadata.height, threshold)
+        gt_kept_indices = {int(box[4]) for box in gt_kept}
+        gt_filtered = [item for idx, item in enumerate(gt) if idx in gt_kept_indices]
+
+        pred_candidates = [
+            (item.bbox.x1, item.bbox.y1, item.bbox.width, item.bbox.height, idx)
+            for idx, item in enumerate(on_evaluated_frames)
+        ]
+        kept = filter_ignored_boxes(pred_candidates, regions, metadata.width, metadata.height, threshold)
+        kept_indices = {int(box[4]) for box in kept}
+        outside = []
+        filtered = [item for idx, item in enumerate(on_evaluated_frames) if idx in kept_indices]
+    else:
+        gt_filtered = gt
+        # Protocol v1 legacy: chỉ lọc prediction có phần nhìn thấy trong ảnh; giữ box hoàn toàn ngoài ảnh.
+        candidates, outside = [], []
+        for index, item in enumerate(on_evaluated_frames):
+            box = item.bbox
+            if box.x1 >= metadata.width or box.y1 >= metadata.height or box.x2 <= 0 or box.y2 <= 0:
+                outside.append(index)
+            else:
+                candidates.append((box.x1, box.y1, box.width, box.height, index))
+        kept = filter_ignored_boxes(candidates, regions, metadata.width, metadata.height, threshold)
+        kept_indices = {int(box[4]) for box in kept} | set(outside)
+        filtered = [item for index, item in enumerate(on_evaluated_frames) if index in kept_indices]
 
     output_config = config.get("output")
     if not isinstance(output_config, dict):
@@ -216,11 +242,13 @@ def prepare_evaluation(
             raise ValueError("Evaluation output must not contain source files")
     report = {
         "status": "prepared", "metrics": None, "sequence": metadata.name,
+        "protocol_version": 2 if ignore_policy == "filter_gt_and_predictions" else 1,
         "policy": expected, "ignore_overlap_threshold": threshold,
-        "ignore_overlap_method": "union_pixel_mask / visible_prediction_area; floor/ceil rasterization",
+        "ignore_overlap_method": "union_pixel_mask / visible_box_area; floor/ceil rasterization",
         "evaluation_class": {"id": 1, "name": "vehicle", "source_classes": classes},
         "counts": {"timeline_frames": metadata.num_frames, "evaluated_frames": len(evaluated),
-                   "excluded_frames": len(excluded), "gt_input": len(gt), "gt_output": len(gt),
+                   "excluded_frames": len(excluded), "gt_input": len(gt),
+                   "gt_removed_ignore": len(gt) - len(gt_filtered), "gt_output": len(gt_filtered),
                    "predictions_input": len(predictions),
                    "predictions_removed_unannotated": len(predictions) - len(on_evaluated_frames),
                    "predictions_removed_ignore": len(on_evaluated_frames) - len(filtered),
@@ -244,7 +272,7 @@ def prepare_evaluation(
         (destination / "gt" / metadata.name).mkdir(parents=True)
         (destination / "predictions").mkdir()
         with (destination / "gt" / metadata.name / "gt.txt").open("x", encoding="utf-8", newline="") as stream:
-            csv.writer(stream, lineterminator="\n").writerows(item.evaluation_row() for item in gt)
+            csv.writer(stream, lineterminator="\n").writerows(item.evaluation_row() for item in gt_filtered)
         # Dùng lại quy tắc prediction 10 cột của Bước 4.
         from tracking.export_mot import mot_row
         with (destination / "predictions" / f"{metadata.name}.txt").open("x", encoding="utf-8", newline="") as stream:

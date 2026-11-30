@@ -1,0 +1,25 @@
+{
+  "dataset_version": "v1.2_masked_rfs",
+  "run_name": "E10-yolo26l-full-masked-rfs",
+  "weight_file": "best.pt",
+  "checkpoint": "/content/drive/MyDrive/CS331-Vehicle-Tracking/outputs/detection_runs/E10-yolo26l-full-masked-rfs/weights/best.pt",
+  "checkpoint_sha256": "8c5bd98d2dd2584d3d1df0fd107964c6d07c70ab1cfb2b166fcb8de3d950f2d6",
+  "imgsz": 960,
+  "conf_threshold": 0.05,
+  "nms": true,
+  "nms_iou_threshold": 0.7,
+  "max_det": 300,
+  "class_agnostic_nms": true,
+  "post_dedup": "none",
+  "min_box_wh": 2.0,
+  "batch_size": 32,
+  "quantize": 16,
+  "class_mapping": {
+    "0": "car",
+    "1": "bus",
+    "2": "van",
+    "3": "others"
+  },
+  "filter_ignored_regions_in_csv": false,
+  "num_sequences": 100
+}
