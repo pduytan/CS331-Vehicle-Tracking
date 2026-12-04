@@ -224,12 +224,12 @@ vehicle classes và policy visibility.
 
 ### Chạy tracker
 
-Với DeepSORT, bắt đầu từ [notebook detector thật](../notebooks/tracking/DeepSORT_Detector_Validation.ipynb)
+Với DeepSORT, bắt đầu từ [notebook detector thật](../../notebooks/02_deepsort_tuning.ipynb)
 và [hướng dẫn Colab](COLAB_DETECTOR_DEEPSORT_VI.md). CSV detector là đầu vào
 tracking; `gt/gt.txt` chỉ là đáp án evaluation. Notebook chạy class-agnostic,
 xuất track đã xác nhận và có detection được ghép trong frame hiện tại.
 
-Với OC-SORT, dùng [notebook 14 cell riêng](../notebooks/tracking/OCSORT_Detector_Validation.ipynb)
+Với OC-SORT, dùng [notebook OC-SORT](../../notebooks/03_ocsort_tuning.ipynb)
 và [hướng dẫn OC-SORT](OCSORT_SETUP_VI.md). Dùng cùng CSV, dataset và protocol
 evaluation; giữ output native, score/class thiếu nếu backend không trả. Đã
 kiểm tra luồng bằng fixture local, chưa xác nhận kết quả dataset thật trên Colab.

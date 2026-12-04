@@ -1,6 +1,6 @@
 # OC-SORT — Bước 4: notebook Colab với detection thật
 
-Cập nhật: **18/11/2026**. Đã tạo [OCSORT_Detector_Validation.ipynb](../notebooks/tracking/OCSORT_Detector_Validation.ipynb)
+Cập nhật: **18/11/2026**. Đã tạo [03_ocsort_tuning.ipynb](../../notebooks/03_ocsort_tuning.ipynb)
 gồm **14 cell code**. Backend, adapter, runner và luồng evaluation/backup đã
 kiểm tra bằng fixture nhỏ local. Người dùng đã cung cấp bảng baseline OC-SORT
 từ Colab; bản cập nhật metadata/overlay mới chưa được chạy trên dữ liệu thật.

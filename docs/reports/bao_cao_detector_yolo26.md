@@ -17,10 +17,10 @@ Báo cáo này tổng hợp toàn bộ chuỗi thực nghiệm, phân tích lỗ
 ```mermaid
 flowchart TD
     D["UA-DETRAC v1.1 (48 Train / 12 Val / 40 Test - Sequence Split)"] --> S1["Giai đoạn 1: Data Scaling với optimizer=auto (E1 n500 -> E2 n1000 -> E3 n5000 -> E4 full)"]
-    S1 -->|"Bẫy auto chuyển MuSGD LR 0.0288 + E3 collapse"| S2["Giai đoạn 2: Model Scaling (E4 26s mAP50 83.00/66.01 vs E5 26l 85.97/68.04)"]
-    S2 -->|"E5 sập sau Ep 1 -> Cần kiểm soát Optimizer"| S3["Giai đoạn 3: Optimizer Ablation (E6 MuSGD 86.39/69.98 vs E7 AdamW 81.37/64.64)"]
-    S3 -->|"MuSGD thắng +5.02% mAP@0.5 & giảm 4.65x trùng car+van"| S4["Giai đoạn 4: Đối chứng 2x2 Masking x RFS (E8a 84.78/68.75 | E9 Raw+RFS 84.48/68.73 | E8b Masked+RFS 87.32/70.14)"]
-    S4 -->|"Hiệu ứng cộng hưởng Mask+RFS + Sweep nms=True"| S5["Giai đoạn 5: Nâng yolo26l + batch=12 + tắt mixup=0.0 (E10 -> Val mAP@0.5 91.64%, mAP50-95 74.18%, R 90.10%)"]
+    S1 -->|"Bẫy auto chuyển MuSGD LR 0.0288 + E3 collapse"| S2["Giai đoạn 2: Model Scaling (E4 YOLO26s mAP50 83.00/66.01 vs E5 YOLO26l 85.97/68.04)"]
+    S2 -->|"E5 sập sau Epoch 1 -> Cần kiểm soát Optimizer"| S3["Giai đoạn 3: Optimizer Ablation (E6 MuSGD 86.39/69.98 vs E7 AdamW 81.37/64.64)"]
+    S3 -->|"MuSGD thắng +5.02% mAP@0.5 & giảm 4.65x trùng car+van"| S4["Giai đoạn 4: Đối chứng Masking x RFS (E8a 84.78/68.75 | E9 Raw+RFS 84.48/68.73 | E8b Masked+RFS 87.32/70.14)"]
+    S4 -->|"Hiệu ứng cộng hưởng Mask+RFS + Sweep nms=True"| S5["Giai đoạn 5: Nâng YOLO26l + batch=12 + tắt mixup=0.0 (E10 -> Val mAP@0.5 91.64%, mAP50-95 74.18%, R 90.10%)"]
     S5 --> EXP["Chốt E10 best.pt nms=True -> Xuất 100 CSV sang OC-SORT / DeepSORT / UCMCTrack"]
 ```
 

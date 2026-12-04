@@ -13,6 +13,7 @@ GT chỉ là đáp án evaluation. Đầu vào tracking là CSV do detector bàn
 DeepSORT còn cần ảnh đúng frame để trích đặc trưng. GT nguồn có 9 cột;
 prediction tracker có 10 cột, hai định dạng không thay thế nhau.
 
-Xem [review workflow](../review_deepsort.md) và
-[notebook Colab](../notebooks/tracking/DeepSORT_Detector_Validation.ipynb)
+Xem [tổng quan kiến trúc & kết quả](../README.md),
+[notebook DeepSORT](../notebooks/02_deepsort_tuning.ipynb) và
+[notebook OC-SORT](../notebooks/03_ocsort_tuning.ipynb)
 để hiểu thứ tự chạy và đầu vào/đầu ra. Dùng artifact dataset v1.1 đã bàn giao.

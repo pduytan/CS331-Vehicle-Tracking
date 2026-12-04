@@ -25,7 +25,7 @@ def source_files(root):
     result = {}
     for folder in FOLDERS:
         for path in (root / folder).rglob("*"):
-            if path.is_file() and "__pycache__" not in path.parts and path.suffix not in (".pyc", ".pyo"):
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix not in (".pyc", ".pyo", ".bak", ".tmp") and ".bak_" not in path.name:
                 if path.is_symlink() or not path.resolve().is_relative_to(root):
                     raise ValueError(f"Source link outside project: {path}")
                 result[path.relative_to(root).as_posix()] = path

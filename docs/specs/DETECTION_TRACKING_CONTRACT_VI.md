@@ -7,8 +7,8 @@
 
 ## Trạng thái tích hợp hiện tại
 
-DeepSORT đã có [notebook chạy độc lập](../notebooks/tracking/DeepSORT_Detector_Validation.ipynb)
-với CSV detector thật. OC-SORT có [notebook riêng 14 cell](../notebooks/tracking/OCSORT_Detector_Validation.ipynb)
+DeepSORT đã có [notebook chạy độc lập](../../notebooks/02_deepsort_tuning.ipynb)
+với CSV detector thật. OC-SORT có [notebook riêng](../../notebooks/03_ocsort_tuning.ipynb)
 và [hướng dẫn](OCSORT_SETUP_VI.md); đã kiểm tra trên fixture local, chưa có kết
 quả dataset thật. UCMCTrack chưa tích hợp; không mặc định notebook DeepSORT
 đã triển khai các tracker khác.

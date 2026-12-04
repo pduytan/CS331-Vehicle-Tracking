@@ -244,7 +244,7 @@ Không tự đổi policy để nâng điểm, không lọc ignore lần thứ h
 - Chưa có CLI tổng hợp nhiều sequence hay PR-* chính thức UA-DETRAC.
 
 Cách chạy: [hướng dẫn Colab](COLAB_DETECTOR_DEEPSORT_VI.md).
-Vai trò file và kết quả MVI_20012 người dùng cung cấp: [review](../review_deepsort.md).
+Vai trò file và kết quả MVI_20012 người dùng cung cấp: `review_deepsort.md` *(tài liệu lịch sử)*.
 Dùng validation để chọn cấu hình; test chỉ dùng cho đánh giá cuối.
 
 ## 8. Thách thức của dataset

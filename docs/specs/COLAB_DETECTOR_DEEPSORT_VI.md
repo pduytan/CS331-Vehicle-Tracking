@@ -1,6 +1,6 @@
 # Colab: sửa code trong VS Code rồi chạy lại, không upload ZIP
 
-Notebook: [DeepSORT_Detector_Validation.ipynb](../notebooks/tracking/DeepSORT_Detector_Validation.ipynb).
+Notebook: [02_deepsort_tuning.ipynb](../../notebooks/02_deepsort_tuning.ipynb).
 Luồng chính: CSV detector + ảnh → DeepSORT → preparation → TrackEval.
 
 Notebook hiện có **14 cell code baseline**: chuẩn bị dữ liệu, tracking,
@@ -292,7 +292,7 @@ không thay nội dung notebook đã nạp trong tab Colab.
 ## 6. Giới hạn và kết quả đã có
 
 Người dùng đã cung cấp run `MVI_20012_detector_20261113_135447`: HOTA 70,59%,
-IDF1@0.7 80,93%, MOTA@0.7 75,71%. Xem [review](../review_deepsort.md).
+IDF1@0.7 80,93%, MOTA@0.7 75,71%. Xem tài liệu `review_deepsort.md` *(lưu trữ lịch sử)*.
 Đây là kết quả một sequence theo protocol project, chưa phải PR-* UA-DETRAC.
 
 Đồng bộ/snapshot được kiểm thử local bằng fixture. Đã kiểm tra ổ Drive Windows

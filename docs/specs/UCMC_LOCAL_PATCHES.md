@@ -31,4 +31,4 @@ image-space uncertainty on clipped axes; `runner.py` optionally shares one
 upstream tracker across classes and assigns an offline confidence-weighted class
 to each track. These change project behavior when enabled, even though the clone
 source is preserved. The val-selected v3 configuration enables these adaptations.
-See [the v3 report](TRACKING_REFINEMENT_V3_REPORT.md) for ablations and limits.
+See `TRACKING_REFINEMENT_V3_REPORT.md` (upstream `zaabinh/CS331-Vehicle-Tracking`) for ablations and limits.

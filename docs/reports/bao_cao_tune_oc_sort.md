@@ -1,5 +1,8 @@
 # Báo cáo Đánh giá Kết quả Tối ưu Siêu tham số (Hyperparameter Tuning) cho OC-SORT trên UA-DETRAC v1.1
 
+> [!NOTE]
+> Tài liệu này lưu trữ kết quả lịch sử từ phiên tuning OC-SORT ban đầu trên detector **`E17`** (`2026-11-21`, `use_byte=True`, `Val-12 HOTA 74.78%`). Cấu hình OC-SORT đóng băng cuối cùng được tune lại trên detector chốt **`E10-yolo26l-full-masked-rfs`** (`det_thresh=0.50`, `max_age=25`, `min_hits=2`, `iou_threshold=0.40`, `delta_t=1`, `asso_func='diou'`, `inertia=0.10`, `use_byte=False`; đạt `Val-12 HOTA 75.43%`, `IDSW 12`, `179.80 FPS`) được lưu tại [`configs/frozen/ocsort/ocsort_frozen_for_test.yaml`](../../configs/frozen/ocsort/ocsort_frozen_for_test.yaml), thư mục log [`experiments/tracking/ocsort_e10_val12/`](../../experiments/tracking/ocsort_e10_val12/) và tổng hợp đối chiếu trong [`bao_cao_detector_yolo26.md`](./bao_cao_detector_yolo26.md) (Mục 5.3).
+
 ## Tóm tắt Điều hành (Executive Summary)
 
 Báo cáo này tổng hợp quy trình thực nghiệm, phân tích định lượng và kết quả tối ưu hóa siêu tham số (hyperparameter tuning) cho bộ bám vết đa đối tượng **OC-SORT** trên tập dữ liệu giao thông **UA-DETRAC v1.1**, sử dụng đầu vào phát hiện từ mô hình **YOLO26l** (`yolo26l_full_seed42_img960_E17`). Toàn bộ quá trình được triển khai theo giao thức tách dữ liệu nghiêm ngặt nhằm loại bỏ hoàn toàn rò rỉ dữ liệu (*zero data leakage*):

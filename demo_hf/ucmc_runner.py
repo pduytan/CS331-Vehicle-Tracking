@@ -34,10 +34,21 @@ GENERIC_UCMC_CALIB_CHOICE = "Generic Perspective (Video ngoài UA-DETRAC)"
 UCMC_CALIB_CHOICES = [
     DEFAULT_UCMC_CALIB_CHOICE,
     GENERIC_UCMC_CALIB_CHOICE,
+    "UA-DETRAC: MVI_40761 (Reviewed)",
+    "UA-DETRAC: MVI_40762 (Reviewed)",
+    "UA-DETRAC: MVI_40792 (Reviewed)",
+    "UA-DETRAC: MVI_40853 (Reviewed)",
+    "UA-DETRAC: MVI_40864 (Reviewed)",
+    "UA-DETRAC: MVI_40905 (Reviewed)",
     "UA-DETRAC: MVI_39271 (Reviewed)",
     "UA-DETRAC: MVI_40701 (Reviewed)",
-    "UA-DETRAC: MVI_40905 (Reviewed)",
-    "UA-DETRAC: MVI_40792 (Reviewed)",
+]
+
+GENERIC_GROUND_POINTS: list[list[float]] = [
+    [0.0, 0.0],
+    [3.5, 0.0],
+    [3.5, 12.0],
+    [0.0, 12.0],
 ]
 
 DEFAULT_UCMC_PARAMS: dict[str, object] = {
@@ -346,15 +357,7 @@ def _build_generic_homography(width: int, height: int) -> tuple[np.ndarray, list
         ],
         dtype=np.float32,
     )
-    gnd_pts = np.array(
-        [
-            [0.0, 0.0],
-            [3.5, 0.0],
-            [3.5, 12.0],
-            [0.0, 12.0],
-        ],
-        dtype=np.float32,
-    )
+    gnd_pts = np.array(GENERIC_GROUND_POINTS, dtype=np.float32)
     mat_a = cv2.getPerspectiveTransform(gnd_pts, img_pts).astype(float)
     return mat_a, img_pts.astype(float).tolist()
 
@@ -390,7 +393,18 @@ def resolve_demo_homography(
             mat_a = np.asarray(entry["A_ground_to_image"], dtype=float)
             orig_size = entry.get("image_size") or [width, height]
             orig_w, orig_h = int(orig_size[0]), int(orig_size[1])
-            img_pts = entry.get("image_points")
+            raw_img_pts = entry.get("image_points")
+            img_pts = (
+                [[float(px), float(py)] for px, py in raw_img_pts]
+                if raw_img_pts is not None
+                else None
+            )
+            raw_gnd_pts = entry.get("ground_points")
+            gnd_pts = (
+                [[float(gx), float(gy)] for gx, gy in raw_gnd_pts]
+                if raw_gnd_pts is not None
+                else None
+            )
 
             is_exact_res = orig_w == int(width) and orig_h == int(height)
             if not is_exact_res and orig_w > 0 and orig_h > 0:
@@ -427,6 +441,10 @@ def resolve_demo_homography(
                     "is_fallback": False,
                     "is_exact_match": is_exact_match,
                     "warning": warning,
+                    "A_ground_to_image": [[float(v) for v in row] for row in mat_a.tolist()],
+                    "image_points": img_pts,
+                    "ground_points": gnd_pts,
+                    "short_label": str(matched_seq),
                 },
             )
 
@@ -445,6 +463,10 @@ def resolve_demo_homography(
             "is_fallback": True,
             "is_exact_match": False,
             "warning": warning,
+            "A_ground_to_image": [[float(v) for v in row] for row in mat_a.tolist()],
+            "image_points": img_pts,
+            "ground_points": [list(pt) for pt in GENERIC_GROUND_POINTS],
+            "short_label": "Generic",
         },
     )
 

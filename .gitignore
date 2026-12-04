@@ -19,10 +19,11 @@ backups/
 *.weights
 
 # Datasets, generated outputs & tracking video renders
-data/
-datasets/
-outputs/
-runs/
+/data/
+/datasets/
+/outputs/
+/runs/
+/demo_hf/results/
 *.mp4
 *.avi
 *.mov
